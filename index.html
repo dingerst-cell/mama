@@ -1,207 +1,407 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weihnachten</title>
+<title>Daily</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#0e2a1f; --card:#7a1620; --text:#fff8ec; --muted:#f3d9b0; --accent:#e9c46a; }
-  body { background: radial-gradient(circle at 70% 0%, #1d4a36 0%, #0e2a1f 60%, #08190f 100%) !important; }
-  .photo { border:5px solid var(--accent); box-shadow:0 0 0 3px #7a1620, 0 0 22px rgba(233,196,106,.45); position:relative; z-index:1; }
-  .top, .msg { position:relative; z-index:1; }
-  .photo.advent { background:rgba(0,0,0,.25); display:flex; flex-direction:column; justify-content:space-between; padding:12px 14px; text-align:center; }
-  .atitle { font-size:min(5.2vh,3.4vw); font-weight:600; color:var(--accent); }
-  .wreath { width:100%; flex:1; min-height:0; }
-  .tip { font-size:min(4.2vh,2.8vw); color:var(--muted); line-height:1.25; }
-  .tip span { display:block; font-size:.85em; opacity:.8; }
-  .tip b { color:var(--text); font-weight:600; }
-  .flame { transform-box:fill-box; transform-origin:50% 100%; animation:flick 1.6s ease-in-out infinite alternate; }
-  @keyframes flick { from { transform:scale(1,1); } to { transform:scale(.9,1.12); } }
-  .top { box-shadow: inset 0 0 0 2px rgba(233,196,106,.5); }
-  .garland { font-size:min(4.6vh,3vw); letter-spacing:.15em; line-height:1; margin-bottom:4px; }
-  .xmas { font-size:min(4.8vh,3.1vw); color:var(--accent); font-weight:600; margin-top:4px; }
-  .snow { position:fixed; inset:0; pointer-events:none; z-index:2; overflow:hidden; }
-  .flake { position:absolute; top:-5vh; color:#fff; opacity:.85; animation:fall linear infinite; }
-  @keyframes fall { to { transform: translate(3vw, 110vh); } }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  html, body { height:100%; background:var(--bg); color:var(--text);
-    font-family: "Segoe UI", Roboto, Arial, sans-serif; overflow:hidden; }
-  .wrap { display:grid; grid-template-columns: 46% 54%; grid-template-rows: 1fr auto; height:100vh; gap:10px; padding:10px; }
-  .photo { grid-row:1 / 3; border-radius:18px; background:#222 center/cover no-repeat; }
-  .top { background:var(--card); border-radius:18px; padding:14px 18px; display:flex; flex-direction:column; justify-content:space-between; }
-  .clock { font-size:min(15vh, 9vw); font-weight:600; line-height:1; }
-  .date { font-size:min(5vh, 3.2vw); color:var(--muted); margin-top:4px; }
-  .weather { display:flex; align-items:center; gap:14px; margin-top:8px; }
-  .icon { font-size:min(13vh, 8vw); line-height:1; }
-  .temp { font-size:min(12vh, 7vw); font-weight:600; line-height:1; }
-  .desc { font-size:min(4.6vh, 3vw); color:var(--muted); }
-  .days { display:flex; gap:8px; margin-top:8px; font-size:min(4.2vh, 2.8vw); color:var(--muted); }
-  .days div { flex:1; background:rgba(0,0,0,.22); border-radius:10px; padding:5px 8px; text-align:center; }
-  .days b { color:var(--text); display:block; font-weight:600; }
-  .msg { background:var(--accent); color:#1a1a1a; border-radius:18px; padding:12px 18px;
-    font-size:min(6.4vh, 4vw); font-weight:600; line-height:1.2; min-height:18vh; display:flex; align-items:center; }
-  .msg small { display:block; font-size:.55em; font-weight:500; opacity:.7; }
+/* ============ SETTINGS — edit these ============ */
+/* (in the script block below: LOCATION, NEWS_FEED, BINS) */
+
+:root{--bg:#0b0d10;--line:#1f242b;--ink:#eef0f3;--muted:#8a929d;--dim:#6b737e;--blue:#7fb0ff;--rain:#6fb2ff;--amber:#f2c063;--red:#ff8a75}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);overflow:hidden}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.disp{font-family:"Space Grotesk",Inter,sans-serif}
+#stage{position:absolute;left:0;top:0;width:1280px;height:800px;padding:34px 44px;display:flex;flex-direction:column;transform-origin:0 0}
+.top{display:flex;align-items:stretch;gap:36px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.vr{width:1px;background:var(--line);flex:none}
+.lbl{font-size:12px;color:var(--muted)}
+.clock{font-size:76px;font-weight:300;line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.bin{display:inline-flex;align-items:center;gap:8px;margin-top:10px}
+.bin b{display:block;font-size:14px;font-weight:600;line-height:1.15}
+.bin span{display:block;font-size:12px;color:var(--muted)}
+.temp{font-size:68px;font-weight:300;line-height:1;letter-spacing:-.04em}
+.hours{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;flex:1}
+.bartrack{height:44px;width:100%;border-radius:6px;background:#151a20;display:flex;align-items:flex-end;overflow:hidden}
+.bartrack div{width:100%;background:#4f8fe6;border-radius:6px 6px 0 0;min-height:2px}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;flex:1}
+.day{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;padding:8px 4px;border-radius:12px}
+.day.now{background:#141a22}
+.bottom{flex:1;min-height:0;display:flex;gap:40px;padding-top:28px}
+.news{flex:1;min-width:0;display:flex;flex-direction:column;gap:18px}
+.lead-meta{font-size:12px;color:var(--red);font-weight:600}
+.lead-title{font-size:32px;font-weight:500;line-height:1.12;letter-spacing:-.02em;margin-top:8px;max-width:700px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lead-desc{font-size:15px;color:#a9b0ba;line-height:1.5;margin-top:10px;max-width:660px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ngrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 36px;padding-top:16px;border-top:1px solid var(--line)}
+.ngrid .m{font-size:12px;font-weight:600;color:var(--blue)}
+.ngrid .t{font-size:16px;font-weight:500;line-height:1.38;margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cal{width:320px;flex:none;display:flex;flex-direction:column;gap:12px}
+.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.dow{font-size:11px;color:var(--dim);padding-bottom:4px}
+.c{display:flex;align-items:center;justify-content:center;border-radius:8px;font-variant-numeric:tabular-nums;font-weight:500;height:32px;font-size:13px;color:#e6e9ee}
+.sm .c{height:26px;font-size:12px;border-radius:7px}
+.sm .dow{font-size:10px;padding-bottom:3px}
+.c.sun{color:#e0897c}.c.past{color:#4f5661}
+.c.red{background:rgba(255,122,102,.16);color:var(--red)}
+.c.obs{background:rgba(242,192,99,.12);color:var(--amber)}
+.c.today{background:#5b9dff;color:#0b0d10;font-weight:700}
+.up{display:flex;align-items:baseline;gap:10px;font-size:13px}
+.up .d{width:50px;flex:none;font-weight:600}
+.up .n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.up .w{color:var(--dim);font-size:12px;white-space:nowrap}
+.r{color:var(--red)}.o{color:var(--amber)}
+.btn{min-height:44px;padding:0 18px;border:1px solid #2a3442;border-radius:12px;background:transparent;color:#cfe0ff;font:500 14px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.big{flex:1;min-width:0;display:flex;flex-direction:column;gap:20px}
+.hidden{display:none!important}
+.err{color:var(--dim);font-size:13px}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="photo advent">
-    <div class="atitle" id="atitle">Adventskranz</div>
-    <svg viewBox="0 0 400 260" class="wreath" id="wreath"></svg>
-    <div class="tip"><span>Heute vorschlagen:</span><b id="tip">„Alexa, spiel Weihnachtslieder“</b></div>
-  </div>
-
+<div id="stage">
   <div class="top">
-    <div>
-      <div class="garland">🎄 ⭐ 🎁 ❄️ 🕯️</div>
-      <div class="clock" id="clock">--:--</div>
-      <div class="date" id="date"></div>
-      <div class="xmas" id="xmas"></div>
+    <div style="width:250px;flex:none">
+      <div class="clock disp" id="clock">--:--</div>
+      <div style="font-size:16px;font-weight:500;margin-top:10px" id="date"></div>
+      <div style="font-size:13px;color:var(--muted);margin-top:4px" id="sub"></div>
+      <div id="bin"></div>
     </div>
-    <div>
-      <div class="weather">
-        <div class="icon" id="icon">⛅</div>
-        <div>
-          <div class="temp" id="temp">--°</div>
-          <div class="desc" id="desc">Wetter lädt …</div>
-        </div>
-      </div>
+    <div class="vr"></div>
+    <div style="width:190px;flex:none;display:flex;flex-direction:column;justify-content:center">
+      <div style="display:flex;align-items:center;gap:10px"><span id="nowIcon"></span><div class="temp disp" id="nowTemp">–°</div></div>
+      <div style="font-size:14px;font-weight:500;margin-top:8px" id="nowText">Loading…</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:2px" id="nowSub"></div>
+    </div>
+    <div class="vr"></div>
+    <div style="width:230px;flex:none;display:flex;flex-direction:column">
+      <div class="lbl" style="margin-bottom:12px">Next 3 hours</div>
+      <div class="hours" id="hours"></div>
+    </div>
+    <div class="vr"></div>
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+      <div class="lbl" style="margin-bottom:12px">Daily forecast</div>
       <div class="days" id="days"></div>
     </div>
   </div>
 
-  <div class="msg" id="msg"><div id="msgtext">Hallo Mama ❤️</div></div>
+  <div class="bottom">
+    <div class="news" id="newsCol">
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <div class="lbl">Top news</div><div class="lbl" style="color:#5f6772" id="newsUpd"></div>
+      </div>
+      <div id="lead"><div class="err">Loading news…</div></div>
+      <div class="ngrid" id="ngrid"></div>
+      <div style="margin-top:auto" id="daylight"></div>
+    </div>
+    <div class="vr" id="calVr"></div>
+    <div class="cal" id="calSmall"></div>
+    <div class="big hidden" id="calBig"></div>
+  </div>
 </div>
-<div class="snow" id="snow"></div>
 
 <script>
-// ===== Einstellungen =====
-const LAT = 53.35, LON = 13.24;       // Ortsmitte, nur für Wetter
-const MESSAGE_FILE = "nachricht.txt";  // Nachricht: nur diese Textdatei ändern
-// =========================
+(function(){
+/* ================= SETTINGS ================= */
+// Town-level location only (no home address on a public page)
+var LOCATION = {name:"Sandnes", lat:58.85, lon:5.74};
+// Any RSS feed. Alternatives: https://www.nrk.no/rogaland/toppsaker.rss (local) · https://feeds.bbci.co.uk/news/world/rss.xml (English)
+var NEWS_FEED = {name:"NRK", url:"https://www.nrk.no/toppsaker.rss"};
+// Bin collection — copy from your tømmekalender. first = any past or future pickup date, every = weeks between pickups.
+var BINS = [
+  {name:"Restavfall", color:"#9aa3af", first:"2026-12-01", every:2},
+  {name:"Matavfall",  color:"#8bc34a", first:"2026-12-01", every:1},
+  {name:"Papir",      color:"#7fb0ff", first:"2026-12-08", every:4},
+  {name:"Plast",      color:"#f2c063", first:"2026-12-15", every:4}
+];
+/* ============================================ */
 
-const WMO = {0:["☀️","Klar"],1:["🌤️","Überwiegend klar"],2:["⛅","Wolkig"],3:["☁️","Bedeckt"],
-45:["🌫️","Nebel"],48:["🌫️","Reifnebel"],51:["🌦️","Leichter Nieselregen"],53:["🌦️","Nieselregen"],55:["🌧️","Starker Nieselregen"],
-56:["🌧️","Gefrierender Nieselregen"],57:["🌧️","Gefrierender Nieselregen"],61:["🌧️","Leichter Regen"],63:["🌧️","Regen"],65:["🌧️","Starker Regen"],
-66:["🌧️","Eisregen"],67:["🌧️","Eisregen"],71:["🌨️","Leichter Schneefall"],73:["🌨️","Schneefall"],75:["❄️","Starker Schneefall"],
-77:["❄️","Schneegriesel"],80:["🌦️","Schauer"],81:["🌧️","Regenschauer"],82:["⛈️","Starke Schauer"],85:["🌨️","Schneeschauer"],
-86:["🌨️","Starke Schneeschauer"],95:["⛈️","Gewitter"],96:["⛈️","Gewitter mit Hagel"],99:["⛈️","Gewitter mit Hagel"]};
+var DEMO = /demo/.test(location.search);
+var MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var MS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var $=function(id){return document.getElementById(id);};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function p2(n){return ("0"+n).slice(-2);}
+function hm(d){return p2(d.getHours())+":"+p2(d.getMinutes());}
+function dkey(d){return d.getFullYear()+"-"+d.getMonth()+"-"+d.getDate();}
+function add(d,n){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()+n);return x;}
+function midnight(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
+function ago(d){var m=Math.round((Date.now()-d)/60000);if(m<1)return"just now";if(m<60)return m+" min ago";var h=Math.round(m/60);return h<24?h+" h ago":Math.round(h/24)+" d ago";}
 
-function tick(){
-  const n = new Date();
-  document.getElementById("clock").textContent =
-    n.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
-  document.getElementById("date").textContent =
-    n.toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"});
-  document.getElementById("xmas").textContent = xmasLine(n);
+/* ---------- scale 1280x800 stage to any screen ---------- */
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/800),st=$("stage");
+  st.style.transform="scale("+s+")";st.style.left=((innerWidth-1280*s)/2)+"px";st.style.top=((innerHeight-800*s)/2)+"px";}
+addEventListener("resize",fit);fit();
+
+/* ---------- icons ---------- */
+function icon(kind,size){
+  var s=size||28,o='<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">',c='<path d="M7 15a4 4 0 0 1 .5-8A5.5 5.5 0 0 1 18 9a3 3 0 0 1 0 6H7z" stroke="#cfe0f0"/>';
+  var k={
+    sun:'<circle cx="12" cy="12" r="4.2" stroke="#f2c063"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" stroke="#f2c063"/>',
+    moon:'<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z" stroke="#cfe0f0"/>',
+    part:'<circle cx="15" cy="8" r="3.5" stroke="#f2c063"/><path d="M6 19a3.5 3.5 0 0 1 .4-7A5 5 0 0 1 16 13.5a2.8 2.8 0 0 1 0 5.5H6z" stroke="#cfe0f0"/>',
+    cloud:'<path d="M7 17a4 4 0 0 1 .5-8A5.5 5.5 0 0 1 18 11a3 3 0 0 1 0 6H7z" stroke="#cfe0f0"/>',
+    rain:c+'<path d="M9 18l-1 2.5M13 18l-1 2.5M17 18l-1 2.5" stroke="#6fb2ff"/>',
+    snow:c+'<path d="M9 19h.01M13 20h.01M17 19h.01M11 22h.01M15 22h.01" stroke="#ffffff" stroke-width="2.4"/>',
+    fog:'<path d="M4 9h16M6 13h12M4 17h16" stroke="#cfe0f0"/>',
+    storm:c+'<path d="M13 16l-2 3h3l-2 3" stroke="#f2c063"/>'
+  };
+  return o+(k[kind]||k.cloud)+'</svg>';
 }
-
-function xmasLine(n){
-  const y = n.getFullYear(), m = n.getMonth(), d = n.getDate();
-  if (m === 11 && d >= 24 && d <= 26) return "🎄 Frohe Weihnachten! 🎄";
-  if (m === 11 && d > 26) return "🎆 Guten Rutsch ins neue Jahr!";
-  if (m === 0 && d <= 6) return "🎆 Frohes neues Jahr!";
-  const today = new Date(y, m, d);
-  const eve = new Date(y, 11, 24);
-  const days = Math.round((eve - today) / 86400000);
-  return days === 1 ? "Morgen ist Heiligabend ✨" : `Noch ${days} Tage bis Heiligabend ✨`;
+function wmo(code,isDay){
+  if(code===0)return[isDay?"sun":"moon","Clear"];
+  if(code===1)return[isDay?"part":"moon","Mainly clear"];
+  if(code===2)return["part","Partly cloudy"];
+  if(code===3)return["cloud","Overcast"];
+  if(code===45||code===48)return["fog","Fog"];
+  if(code>=51&&code<=57)return["rain","Drizzle"];
+  if(code===61||code===80)return["rain","Light rain"];
+  if(code===63||code===81)return["rain","Rain"];
+  if(code===65||code===82)return["rain","Heavy rain"];
+  if(code===66||code===67)return["rain","Freezing rain"];
+  if(code>=71&&code<=77||code===85||code===86)return["snow","Snow"];
+  if(code>=95)return["storm","Thunderstorm"];
+  return["cloud","Cloudy"];
 }
+function compass(deg){return["N","NE","E","SE","S","SW","W","NW"][Math.round(deg/45)%8];}
 
-function snow(){
-  const box = document.getElementById("snow"), chars = ["❄","❅","❆","•"];
-  for (let i = 0; i < 28; i++){
-    const f = document.createElement("span");
-    f.className = "flake";
-    f.textContent = chars[i % chars.length];
-    f.style.left = Math.random()*100 + "vw";
-    f.style.fontSize = (1 + Math.random()*1.8) + "vh";
-    f.style.animationDuration = (9 + Math.random()*10) + "s";
-    f.style.animationDelay = (-Math.random()*18) + "s";
-    box.appendChild(f);
+/* ---------- holidays ---------- */
+var hcache={};
+function holidays(y){
+  if(hcache[y])return hcache[y];
+  var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);
+  var E=new Date(y,Math.floor((h+l-7*m+114)/31)-1,((h+l-7*m+114)%31)+1);
+  function sun2(mo){var x=new Date(y,mo,1);return new Date(y,mo,1+((7-x.getDay())%7)+7);}
+  var x=new Date(y,11,25),a4=add(x,-(x.getDay()||7));
+  var L=[];function R(dt,n){L.push({d:dt,name:n,red:true});}function O(dt,n){L.push({d:dt,name:n,red:false});}
+  R(new Date(y,0,1),"Nyttårsdag");R(add(E,-3),"Skjærtorsdag");R(add(E,-2),"Langfredag");R(E,"1. påskedag");R(add(E,1),"2. påskedag");
+  R(new Date(y,4,1),"Arbeidernes dag");R(new Date(y,4,17),"Grunnlovsdagen");R(add(E,39),"Kristi himmelfart");R(add(E,49),"1. pinsedag");R(add(E,50),"2. pinsedag");
+  R(new Date(y,11,25),"1. juledag");R(new Date(y,11,26),"2. juledag");
+  O(new Date(y,1,6),"Samefolkets dag");O(sun2(1),"Morsdag");O(add(E,-7),"Palmesøndag");O(add(E,-1),"Påskeaften");O(add(E,48),"Pinseaften");
+  O(new Date(y,5,23),"Sankthansaften");O(sun2(10),"Farsdag");
+  O(add(a4,-21),"1. søndag i advent");O(add(a4,-14),"2. søndag i advent");O(add(a4,-7),"3. søndag i advent");O(a4,"4. søndag i advent");
+  O(new Date(y,11,24),"Julaften");O(new Date(y,11,31),"Nyttårsaften");
+  var map={};L.forEach(function(x){var kk=dkey(x.d);if(!map[kk]||x.red)map[kk]=x;});
+  return hcache[y]={list:L,map:map};
+}
+function hday(d){return holidays(d.getFullYear()).map[dkey(d)];}
+function isoWeek(d){var t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));var dn=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-dn);var y0=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y0)/864e5+1)/7);}
+function upcoming(today,n){
+  var y=today.getFullYear();
+  return holidays(y).list.concat(holidays(y+1).list).filter(function(h){return h.d>=today;}).sort(function(a,b){return a.d-b.d||(a.red?-1:1);}).slice(0,n);
+}
+function when(n){return n===0?"Today":n===1?"Tomorrow":"in "+n+" d";}
+
+/* ---------- calendar ---------- */
+var expanded=false;
+function monthHTML(y,mo,today,small){
+  var first=new Date(y,mo,1),off=(first.getDay()+6)%7,dim=new Date(y,mo+1,0).getDate(),reds=0,cells="";
+  for(var i=0;i<off;i++)cells+='<div></div>';
+  for(var dd=1;dd<=dim;dd++){
+    var d=new Date(y,mo,dd),h=hday(d),cl=["c"];
+    if(h&&h.red)reds++;
+    if(d.getDay()===0)cl.push("sun");
+    if(d<today)cl.push("past");
+    if(h)cl.push(h.red?"red":"obs");
+    if(dkey(d)===dkey(today))cl.push("today");
+    cells+='<div class="'+cl.join(" ")+'"'+(h?' title="'+esc(h.name)+'"':'')+'>'+dd+'</div>';
   }
+  var dows="";["M","T","W","T","F","S","S"].forEach(function(x){dows+='<div class="dow">'+x+'</div>';});
+  var name=MON[mo]+(y!==today.getFullYear()?" "+y:"");
+  var cnt=reds?reds+" public holiday"+(reds>1?"s":""):"No public holidays";
+  return '<div class="'+(small?"sm":"")+'"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">'+
+    (small?'<div style="font-size:15px;font-weight:600">'+name+'</div><div style="font-size:11px;color:var(--dim)">'+cnt+'</div>'
+          :'<div class="disp" style="font-size:20px;font-weight:500">'+name+'</div><div class="lbl">'+cnt+'</div>')+
+    '</div><div class="mgrid">'+dows+cells+'</div></div>';
 }
-snow();
-
-async function weather(){
-  try{
-    const u = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}`+
-      `&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max`+
-      `&timezone=Europe%2FBerlin&forecast_days=3`;
-    const r = await fetch(u); const d = await r.json();
-    const w = WMO[d.current.weather_code] || ["🌡️",""];
-    document.getElementById("icon").textContent = w[0];
-    document.getElementById("temp").textContent = Math.round(d.current.temperature_2m) + "°";
-    document.getElementById("desc").textContent = w[1];
-    const box = document.getElementById("days"); box.innerHTML = "";
-    d.daily.time.forEach((t,i)=>{
-      const name = i===0 ? "Heute" : new Date(t).toLocaleDateString("de-DE",{weekday:"short"});
-      const ic = (WMO[d.daily.weather_code[i]]||["",""])[0];
-      const el = document.createElement("div");
-      el.innerHTML = `<b>${name} ${ic}</b>${Math.round(d.daily.temperature_2m_min[i])}° / ${Math.round(d.daily.temperature_2m_max[i])}°`+
-                     ` · ${d.daily.precipitation_probability_max[i]}%`;
-      box.appendChild(el);
-    });
-  }catch(e){ document.getElementById("desc").textContent = "Kein Wetter (Internet?)"; }
+function upHTML(h,today){
+  var n=Math.round((h.d-today)/864e5),c=h.red?"r":"o";
+  return '<div class="up"><div class="d '+c+'">'+h.d.getDate()+' '+MS[h.d.getMonth()]+'</div><div class="n '+c+'">'+esc(h.name)+'</div><div class="w">'+when(n)+'</div></div>';
 }
-
-async function message(){
-  try{
-    const r = await fetch(MESSAGE_FILE + "?t=" + Date.now(), {cache:"no-store"});
-    if(r.ok){ const t = (await r.text()).trim(); if(t) document.getElementById("msgtext").textContent = t; }
-  }catch(e){}
+function renderCalendar(today){
+  var ups=upcoming(today,12);
+  var next3=ups.filter(function(h){return dkey(h.d)!==dkey(today);}).slice(0,3);
+  $("calSmall").innerHTML=monthHTML(today.getFullYear(),today.getMonth(),today,false)+
+    '<div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">'+next3.map(function(h){return upHTML(h,today);}).join("")+'</div>'+
+    '<button class="btn" id="openCal" style="margin-top:auto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Show next 3 months</button>';
+  var months="";for(var i=0;i<4;i++){var d=new Date(today.getFullYear(),today.getMonth()+i,1);months+=monthHTML(d.getFullYear(),d.getMonth(),today,true);}
+  var last=new Date(today.getFullYear(),today.getMonth()+3,1);
+  $("calBig").innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><div style="display:flex;gap:20px;align-items:baseline">'+
+    '<div class="disp" style="font-size:22px;font-weight:500">'+MON[today.getMonth()]+' – '+MON[last.getMonth()]+'</div>'+
+    '<div style="display:flex;gap:14px" class="lbl"><span><span style="display:inline-block;width:9px;height:9px;border-radius:3px;background:#ff7a66;margin-right:5px"></span>Public holiday</span><span><span style="display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--amber);margin-right:5px"></span>Other day</span></div></div>'+
+    '<button class="btn" id="closeCal">Back to news</button></div>'+
+    '<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px">'+months+'</div>'+
+    '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 36px;padding-top:18px;border-top:1px solid var(--line)">'+ups.slice(0,9).map(function(h){return upHTML(h,today);}).join("")+'</div>';
+  $("openCal").onclick=function(){setExpanded(true);};
+  $("closeCal").onclick=function(){setExpanded(false);};
 }
-
-// Adventssonntage: 4. Advent = letzter Sonntag vor dem 25.12.
-function adventCount(n){
-  const y = n.getFullYear();
-  const xmas = new Date(y, 11, 25);
-  const fourth = new Date(y, 11, 25 - (xmas.getDay() || 7));
-  const today = new Date(y, n.getMonth(), n.getDate());
-  let c = 0;
-  for (let k = 0; k < 4; k++){
-    const s = new Date(fourth); s.setDate(fourth.getDate() - 7*(3-k));
-    if (today >= s) c++;
-  }
-  if (n.getMonth() === 0 && n.getDate() <= 6) c = 4;
-  return c;
+var collapseTimer;
+function setExpanded(v){
+  expanded=v;
+  ["newsCol","calVr","calSmall"].forEach(function(id){$(id).classList.toggle("hidden",v);});
+  $("calBig").classList.toggle("hidden",!v);
+  clearTimeout(collapseTimer);
+  if(v)collapseTimer=setTimeout(function(){setExpanded(false);},120000); // back to news after 2 min
 }
 
-const TIPS = ["„Alexa, spiel Weihnachtslieder“","„Alexa, spiel Stille Nacht“","„Alexa, spiel Rolf Zuckowski Weihnachten“",
-  "„Alexa, spiel Last Christmas“","„Alexa, spiel Weihnachtsklassik“","„Alexa, spiel Bing Crosby White Christmas“",
-  "„Alexa, spiel O Tannenbaum“","„Alexa, spiel Helene Fischer Weihnachten“","„Alexa, spiel Kaminfeuer-Geräusche“",
-  "„Alexa, spiel Thomanerchor Weihnachten“","„Alexa, spiel Jingle Bells“","„Alexa, spiel Weihnachts-Jazz“"];
-
-function wreath(){
-  const n = new Date(), lit = adventCount(n);
-  const xs = [95, 165, 235, 305], cols = ["#b3202e","#b3202e","#b3202e","#b3202e"];
-  let s = `<ellipse cx="200" cy="215" rx="185" ry="38" fill="#1f5a3a"/>`;
-  for (let i = 0; i < 26; i++){
-    const a = i/26*Math.PI*2, x = 200 + Math.cos(a)*170, y = 215 + Math.sin(a)*32;
-    s += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="16" fill="${i%2?'#2d7a4f':'#246b43'}"/>`;
-  }
-  [[60,218],[150,240],[250,240],[340,218],[200,192]].forEach(([x,y])=> s += `<circle cx="${x}" cy="${y}" r="7" fill="#d62f3c"/>`);
-  xs.forEach((x,i)=>{
-    const h = 95, top = 205 - h;
-    s += `<rect x="${x-17}" y="${top}" width="34" height="${h}" rx="5" fill="${cols[i]}"/>`;
-    s += `<rect x="${x-17}" y="${top}" width="8" height="${h}" rx="4" fill="rgba(255,255,255,.18)"/>`;
-    s += `<line x1="${x}" y1="${top}" x2="${x}" y2="${top-8}" stroke="#222" stroke-width="2"/>`;
-    if (i < lit){
-      s += `<g class="flame" style="animation-delay:${i*.4}s"><ellipse cx="${x}" cy="${top-20}" rx="9" ry="17" fill="#f7a531"/>`+
-           `<ellipse cx="${x}" cy="${top-15}" rx="4" ry="9" fill="#fff3b0"/></g>`;
-      s += `<circle cx="${x}" cy="${top-18}" r="30" fill="rgba(247,190,80,.18)"/>`;
-    }
+/* ---------- header + bins ---------- */
+function renderHeader(now,today){
+  $("date").textContent=DAYS[now.getDay()]+" "+now.getDate()+" "+MON[now.getMonth()];
+  var h=hday(today);
+  $("sub").innerHTML="Week "+isoWeek(today)+(h?' · <span class="'+(h.red?"r":"o")+'">'+esc(h.name)+'</span>':"");
+  // next bin pickup
+  var best=null,list=[];
+  BINS.forEach(function(b){
+    var p=b.first.split("-"),d=new Date(+p[0],p[1]-1,+p[2]),step=7*(b.every||1);
+    var diff=Math.round((today-d)/864e5);
+    if(diff>0)d=add(d,Math.ceil(diff/step)*step);
+    if(!best||d<best){best=d;list=[b];}else if(dkey(d)===dkey(best))list.push(b);
   });
-  document.getElementById("wreath").innerHTML = s;
-  document.getElementById("atitle").textContent =
-    lit === 0 ? "Bald ist Advent 🕯️" : `${lit}. Advent`;
-  const day = Math.floor(n / 86400000);
-  document.getElementById("tip").textContent = TIPS[day % TIPS.length];
+  if(!best){$("bin").innerHTML="";return;}
+  var n=Math.round((best-today)/864e5),dayTxt=n===0?"Today":n===1?"Tomorrow":DAYS[best.getDay()];
+  var col=list[0].color;
+  $("bin").innerHTML='<div class="bin"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="'+esc(col)+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6 7l1.2 13h9.6L18 7"/><path d="M10 11v5M14 11v5"/></svg>'+
+    '<div><b style="color:'+esc(col)+'">'+list.map(function(b){return esc(b.name);}).join(" + ")+'</b><span>'+dayTxt+'</span></div></div>';
 }
 
-tick(); setInterval(tick, 10000);
-weather(); setInterval(weather, 30*60*1000);
-message(); setInterval(message, 5*60*1000);
-wreath(); setInterval(wreath, 30*60*1000);
+/* ---------- weather ---------- */
+var W=null;
+function weatherURL(model){
+  return "https://api.open-meteo.com/v1/forecast?latitude="+LOCATION.lat+"&longitude="+LOCATION.lon+
+    "&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,is_day"+
+    "&hourly=temperature_2m,precipitation,weather_code,is_day"+
+    "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,sunrise,sunset,daylight_duration"+
+    "&timezone=Europe%2FOslo&wind_speed_unit=ms&past_days=1&forecast_days=6"+(model?"&models="+model:"");
+}
+function loadWeather(){
+  if(DEMO){W=demoWeather();renderWeather();return;}
+  fetch(weatherURL("metno_seamless")).then(function(r){return r.json();}).then(function(j){
+    if(!j.daily||j.daily.temperature_2m_max[1]==null||!j.current)throw 0;return j;
+  }).catch(function(){return fetch(weatherURL("")).then(function(r){return r.json();});})
+  .then(function(j){W=j;renderWeather();})
+  .catch(function(){$("nowText").textContent="Weather unavailable";});
+}
+function renderWeather(){
+  if(!W)return;
+  var cur=W.current,ic=wmo(cur.weather_code,cur.is_day);
+  $("nowIcon").innerHTML=icon(ic[0],52);
+  $("nowTemp").textContent=Math.round(cur.temperature_2m)+"°";
+  $("nowText").textContent=ic[1];
+  $("nowSub").textContent=LOCATION.name+" · feels like "+Math.round(cur.apparent_temperature)+"° · "+Math.round(cur.wind_speed_10m)+" m/s "+compass(cur.wind_direction_10m);
+  // next 3 hours
+  var now=Date.now(),H=W.hourly,idx=[];
+  for(var i=0;i<H.time.length&&idx.length<3;i++){if(new Date(H.time[i]).getTime()>now)idx.push(i);}
+  var mx=Math.max(1.5,Math.max.apply(null,idx.map(function(i){return H.precipitation[i]||0;})));
+  $("hours").innerHTML=idx.map(function(i){var t=new Date(H.time[i]),p=H.precipitation[i]||0;
+    return '<div style="display:flex;flex-direction:column;gap:6px"><div class="lbl">'+p2(t.getHours())+':00</div>'+
+      '<div style="font-size:22px;font-weight:500">'+Math.round(H.temperature_2m[i])+'°</div>'+
+      '<div class="bartrack"><div style="height:'+Math.round(p/mx*100)+'%"></div></div>'+
+      '<div style="font-size:12px;color:var(--rain);font-weight:500">'+(p>0?p.toFixed(1)+' mm':'Dry')+'</div></div>';}).join("");
+  // daily (index 0 = yesterday because past_days=1)
+  var D=W.daily,h="";
+  for(var k=1;k<=5&&k<D.time.length;k++){
+    var dd=new Date(D.time[k]+"T12:00"),w=wmo(D.weather_code[k],1),mm=D.precipitation_sum[k]||0;
+    h+='<div class="day'+(k===1?" now":"")+'"><div style="font-size:12px;font-weight:600;color:#cfd5dd">'+(k===1?"Today":DAYS[dd.getDay()].slice(0,3))+'</div>'+icon(w[0],28)+
+      '<div style="font-size:15px;font-weight:600">'+Math.round(D.temperature_2m_max[k])+'° <span style="color:var(--dim);font-weight:500">'+Math.round(D.temperature_2m_min[k])+'°</span></div>'+
+      '<div style="font-size:11px;color:var(--rain)">'+(mm>=0.1?mm.toFixed(1)+' mm':'Dry')+'</div></div>';
+  }
+  $("days").innerHTML=h;
+  renderDaylight();
+}
+
+/* ---------- daylight arc ---------- */
+function renderDaylight(){
+  if(!W||!W.daily)return;
+  var D=W.daily,rise=new Date(D.sunrise[1]),set=new Date(D.sunset[1]),now=new Date();
+  var len=D.daylight_duration[1],diff=Math.round((len-D.daylight_duration[0])/60);
+  var hrs=Math.floor(len/3600),mins=Math.round((len%3600)/60);
+  var t=Math.max(0,Math.min(1,(now-rise)/(set-rise)));
+  var x0=60,x1=730,cx=395,cy=-56,y0=84;
+  var sx=(1-t)*(1-t)*x0+2*(1-t)*t*cx+t*t*x1,sy=(1-t)*(1-t)*y0+2*(1-t)*t*cy+t*t*y0;
+  var label,up=now>=rise&&now<=set;
+  if(now<rise){var m1=Math.round((rise-now)/60000);label="Sunrise in "+(m1>=60?Math.floor(m1/60)+" h "+(m1%60)+" min":m1+" min");}
+  else if(now>set){label="Sun set at "+hm(set);}
+  else{var m2=Math.round((set-now)/60000);label=(m2>=60?Math.floor(m2/60)+" h "+(m2%60)+" min":m2+" min")+" of light left";}
+    var dtxt=diff===0?"same as yesterday":Math.abs(diff)+" min "+(diff<0?"shorter":"longer")+" than yesterday";
+  var F='font-family="Inter, sans-serif"';
+  $("daylight").innerHTML='<svg width="100%" viewBox="0 0 790 104" role="img" aria-label="Sunrise '+hm(rise)+', sunset '+hm(set)+'" style="display:block;overflow:visible">'+
+   '<defs><linearGradient id="dF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c063" stop-opacity="0.32"/><stop offset="1" stop-color="#f2c063" stop-opacity="0"/></linearGradient>'+
+   '<linearGradient id="dS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff8a5c"/><stop offset="0.5" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff8a5c"/></linearGradient>'+
+   '<radialGradient id="dG"><stop offset="0" stop-color="#ffd27a" stop-opacity="0.7"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>'+
+   '<clipPath id="dC"><rect x="0" y="-60" width="'+sx.toFixed(1)+'" height="170"/></clipPath></defs>'+
+   '<line x1="0" y1="84" x2="790" y2="84" stroke="#262c35"/>'+
+   '<path d="M60 84 Q395 -56 730 84" fill="none" stroke="#3a3f47" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>'+
+   '<path d="M60 84 Q395 -56 730 84 Z" fill="url(#dF)" clip-path="url(#dC)"/>'+
+   '<path d="M60 84 Q395 -56 730 84" fill="none" stroke="url(#dS)" stroke-width="3" stroke-linecap="round" clip-path="url(#dC)"/>'+
+   '<circle cx="60" cy="84" r="4" fill="'+(now>=rise?"#ff8a5c":"#3a3f47")+'"/><circle cx="730" cy="84" r="4" fill="'+(now>set?"#ff8a5c":"#3a3f47")+'"/>'+
+   (up?'<circle cx="'+sx.toFixed(1)+'" cy="'+sy.toFixed(1)+'" r="26" fill="url(#dG)"/><circle cx="'+sx.toFixed(1)+'" cy="'+sy.toFixed(1)+'" r="9" fill="#ffd27a"/>':'')+
+   '<text x="395" y="-6" fill="#f2c063" font-size="13" '+F+' font-weight="600" text-anchor="middle">'+label+'</text>'+
+   '<text x="60" y="102" fill="#cfd5dd" font-size="13" '+F+' font-weight="600" text-anchor="middle">'+hm(rise)+'</text>'+
+   '<text x="730" y="102" fill="#cfd5dd" font-size="13" '+F+' font-weight="600" text-anchor="middle">'+hm(set)+'</text>'+
+   '<text x="395" y="102" fill="#8a929d" font-size="12" '+F+' text-anchor="middle">'+hrs+' h '+mins+' min daylight · '+dtxt+'</text></svg>';
+}
+
+/* ---------- news ---------- */
+function parseXML(txt){
+  var doc=new DOMParser().parseFromString(txt,"text/xml"),items=[].slice.call(doc.querySelectorAll("item"));
+  if(!items.length)throw 0;
+  return items.map(function(it){var g=function(t){var n=it.querySelector(t);return n?n.textContent:"";};
+    return{title:g("title"),desc:g("description"),date:new Date(g("pubDate"))};});
+}
+function loadNews(){
+  if(DEMO){renderNews(demoNews());return;}
+  var u=NEWS_FEED.url;
+  fetch(u).then(function(r){if(!r.ok)throw 0;return r.text();}).then(parseXML)
+  .catch(function(){return fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(u)).then(function(r){return r.json();}).then(function(j){
+    if(j.status!=="ok")throw 0;return j.items.map(function(i){return{title:i.title,desc:i.description,date:new Date(i.pubDate.replace(" ","T")+"Z")};});});})
+  .catch(function(){return fetch("https://api.allorigins.win/raw?url="+encodeURIComponent(u)).then(function(r){return r.text();}).then(parseXML);})
+  .then(renderNews)
+  .catch(function(){$("lead").innerHTML='<div class="err">News unavailable right now — retrying in 15 min.</div>';});
+}
+function strip(h){var d=document.createElement("div");d.innerHTML=h||"";return (d.textContent||"").replace(/\s+/g," ").trim();}
+function renderNews(items){
+  items=items.filter(function(i){return i.title;}).slice(0,5);
+  if(!items.length)throw 0;
+  var a=items[0],src=esc(NEWS_FEED.name);
+  $("lead").innerHTML='<div class="lead-meta">'+src+' · '+ago(a.date)+'</div><div class="lead-title disp">'+esc(strip(a.title))+'</div>'+
+    (strip(a.desc)?'<div class="lead-desc">'+esc(strip(a.desc))+'</div>':'');
+  $("ngrid").innerHTML=items.slice(1).map(function(i){return '<div><div class="m">'+src+' · '+ago(i.date)+'</div><div class="t">'+esc(strip(i.title))+'</div></div>';}).join("");
+  $("newsUpd").textContent="Updated "+hm(new Date());
+}
+
+/* ---------- demo data (open index.html?demo to preview offline) ---------- */
+function demoWeather(){
+  var base=new Date();base.setMinutes(0,0,0);var ht=[],tt=[],pp=[],cc=[];
+  for(var i=-2;i<10;i++){var t=new Date(base.getTime()+i*36e5);ht.push(t.getFullYear()+"-"+p2(t.getMonth()+1)+"-"+p2(t.getDate())+"T"+p2(t.getHours())+":00");tt.push(6-i*0.3);pp.push([0.2,0.5,0.8,1.2,0.4,0.1,0,0,0,0,0,0][i+2]);cc.push(61);}
+  var td=midnight(new Date()),ds=[];for(var k=-1;k<6;k++){var d=add(td,k);ds.push(d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()));}
+  var day=td.getFullYear()+"-"+p2(td.getMonth()+1)+"-"+p2(td.getDate());
+  return{current:{temperature_2m:6.2,apparent_temperature:3,weather_code:61,wind_speed_10m:7,wind_direction_10m:225,is_day:1},
+    hourly:{time:ht,temperature_2m:tt,precipitation:pp,weather_code:cc},
+    daily:{time:ds,weather_code:[61,61,63,3,2,61,3],temperature_2m_max:[7,8,7,5,4,5,6],temperature_2m_min:[3,4,3,2,1,2,3],precipitation_sum:[3,4.2,9.5,1.1,0,2.3,0.5],
+      sunrise:[day+"T08:50",day+"T08:52"],sunset:[day+"T15:45",day+"T15:43"],daylight_duration:[24840,24660]}};
+}
+function demoNews(){var n=Date.now();return[
+  {title:"Strong wind warning for the Rogaland coast from tonight",desc:"Gusts up to 25 m/s expected along the coast; ferry crossings may be delayed on Monday morning.",date:new Date(n-32*6e4)},
+  {title:"Rogaland county budget for 2027 approved after late-night session",date:new Date(n-60*6e4)},
+  {title:"Oil price edges higher ahead of next week's OPEC+ meeting",date:new Date(n-120*6e4)},
+  {title:"New AI rules for European companies take effect in the new year",date:new Date(n-180*6e4)},
+  {title:"Christmas lights switched on in Sandnes sentrum this weekend",date:new Date(n-300*6e4)}];}
+
+/* ---------- loop ---------- */
+var lastDay="";
+function tick(){
+  var now=new Date(),today=midnight(now);
+  $("clock").textContent=hm(now);
+  if(dkey(today)!==lastDay){lastDay=dkey(today);renderHeader(now,today);renderCalendar(today);setExpanded(expanded);}
+  renderDaylight();
+}
+tick();setInterval(tick,20000);
+loadWeather();setInterval(loadWeather,15*60000);
+loadNews();setInterval(loadNews,15*60000);
+setTimeout(function(){location.reload();},6*36e5);
+})();
 </script>
 </body>
 </html>
